@@ -20,24 +20,22 @@ export PATH="$HOME/.opencode/bin:$PATH"
 # Bun
 export BUN_INSTALL="$HOME/.bun"
 
-# OpenJDK
-export PATH="/usr/local/opt/openjdk/bin:$PATH"
+# Composer global binaries
+export PATH="$HOME/.config/composer/vendor/bin:$PATH"
 
 # Prepend paths (Order matters: top is first in PATH)
 path=(
-  /usr/local/opt/php@8.3/sbin
-  /usr/local/opt/php@8.3/bin
+  $HOME/.config/composer/vendor/bin
   $HOME/.local/bin
   $HOME/bin
   $HOME/dotfiles/scripts
   $HOME/.cargo/bin
   $HOME/.cargo/env
   $HOME/.bun
-  /usr/local/opt/node@22/bin
   $PNPM_HOME
   $PNPM_HOME/bin
-  /opt/homebrew/sbin
-  /opt/homebrew/bin
+  /home/linuxbrew/.linuxbrew/sbin
+  /home/linuxbrew/.linuxbrew/bin
   /usr/local/sbin
   $path
 )

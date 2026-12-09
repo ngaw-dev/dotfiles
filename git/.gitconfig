@@ -1,11 +1,11 @@
 [user]
     name = Amol Wankhede
-    email = amolsw.nz@gmail.com
+    email = ngaw.mobile.dev@gmail.com
 
 [core]
-    editor = nvim
+    editor = nano
 	excludesfile = ~/.gitignore_global
-	pager = 
+	pager =
 
 [color]
 	ui = false

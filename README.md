@@ -24,20 +24,10 @@ Before installing, ensure you have the following installed on your machine:
 2.  **Core Packages**
 
     ```bash
-    brew install git zsh starship zoxide fzf stow fd bat eza ripgrep
-    brew install --cask warp
+    brew install git zsh starship zoxide fzf stow fd bat eza ripgrep pv
     brew install --cask brave-browser
-    brew install --cask 1password
-    brew install --cask arc
-    brew install php@8.3 composer caddy node@22 pnpm
-    brew install --cask orbstack
-    brew install --cask sequel-ace
-    brew install ddev/ddev/ddev
-    brew install --cask font-caskaydia-cove-nerd-font
-    brew install markdownlint-cli pv
-    curl -O "https://cdn.bigmodel.cn/install/claude_code_zai_env.sh" && bash ./claude_code_zai_env.sh
     curl -fsSL https://opencode.ai/install | bash
-    brew install 1password-cli
+    curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
     ```
 
 3.  **Zinit**
@@ -63,7 +53,7 @@ Use GNU Stow to create symlinks for your configurations.
 
 ```bash
 # Install all dotfiles
-stow aliases bash fzf git herdr starship zsh bat pnpm opencode atuin
+stow aliases bash fzf git starship zsh bat pnpm opencode atuin
 ```
 
 **Note:** Stow will symlink files to your `$HOME` directory by default. If you have existing configuration files, you may need to back them up or delete them before running stow, or use the `--adopt` flag to overwrite them with your dotfiles versions (be careful, this modifies the source files in your repo).

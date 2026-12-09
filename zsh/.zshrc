@@ -1,8 +1,13 @@
 # ==========================================
 #   ZSH — Warp Optimized Configuration
 # ==========================================
-export PLATFORM="mac"
+export PLATFORM="linux"
 export EDITOR="nano"
+
+# ------------------------------------------
+# Homebrew (Linuxbrew)
+# ------------------------------------------
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
 # ------------------------------------------
 # Paths
@@ -36,6 +41,8 @@ fi
 eval "$(starship init zsh)"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 eval "$(zoxide init zsh)"
+# zoxide's interactive `zi` must win over zinit's `zi=zinit` alias
+unalias zi 2>/dev/null
 
 # ------------------------------------------
 # History
@@ -77,7 +84,7 @@ export OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true
 
 # gtr - Git Worktree Runner - https://github.com/coderabbitai/git-worktree-runner
 _gtr_init="${XDG_CACHE_HOME:-$HOME/.cache}/gtr/init-gtr.zsh"
-[[ -f "$_gtr_init" ]] || eval "$(git gtr init zsh)" || true
+[[ -f "$_gtr_init" ]] || eval "$(git gtr init zsh 2>/dev/null)" || true
 source "$_gtr_init" 2>/dev/null || true; unset _gtr_init
 
 # Load env files and export variables
@@ -98,4 +105,11 @@ done
 # zsh-syntax-highlighting must load last
 if (( $+functions[zinit] )); then
   zinit light zsh-users/zsh-syntax-highlighting
+fi
+
+# fnm
+FNM_PATH="/home/amolw/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env --shell zsh)"
 fi
