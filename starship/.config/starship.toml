@@ -29,6 +29,17 @@ base = "#1e1e2e"
 mantle = "#181825"
 crust = "#11111b"
 
+[custom.host]
+command = "echo dell-xps"
+when = "true"
+format = "[💻 $output](bold sapphire) "
+
+[username]
+disabled = true
+
+[hostname]
+disabled = true
+
 [character]
 success_symbol = "[➜](green)"
 error_symbol = "[✘](red)"
