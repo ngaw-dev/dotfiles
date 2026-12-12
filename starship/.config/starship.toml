@@ -32,7 +32,7 @@ crust = "#11111b"
 [custom.host]
 command = "echo dell-xps"
 when = "true"
-format = "[💻 $output](bold sapphire) "
+format = "[🚚 $output](bold sapphire) "
 
 [username]
 disabled = true
