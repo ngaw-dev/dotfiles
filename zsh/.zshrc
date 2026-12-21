@@ -92,10 +92,16 @@ PERSONAL_ENV="$HOME/personal/.env"
 
 eval "$(atuin init zsh)"
 
-# herdr-automatic-rename: live tab naming hook
-for _f in $HOME/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.zsh(N); do
-  source $_f; break
-done
+# Report the working directory to the terminal (OSC 7) on every prompt, so
+# Rex can track it and auto-rename tabs (rex/tab-name.lua). Replaces the old
+# herdr-automatic-rename plugin.
+_report_cwd() {
+  # percent-encode characters that break the file:// URL
+  local p=${PWD// /%20}
+  printf '\e]7;file://%s%s\e\\' "$HOST" "$p"
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _report_cwd
 
 # zsh-syntax-highlighting must load last
 if (( $+functions[zinit] )); then
