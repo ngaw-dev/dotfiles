@@ -35,6 +35,8 @@ fi
 # ------------------------------------------
 eval "$(starship init zsh)"
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# zinit aliases `zi`; remove it so zoxide's interactive jump keeps `zi`
+(( $+aliases[zi] )) && unalias zi
 eval "$(zoxide init zsh)"
 
 # ------------------------------------------
@@ -77,7 +79,7 @@ export OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true
 
 # gtr - Git Worktree Runner - https://github.com/coderabbitai/git-worktree-runner
 _gtr_init="${XDG_CACHE_HOME:-$HOME/.cache}/gtr/init-gtr.zsh"
-[[ -f "$_gtr_init" ]] || eval "$(git gtr init zsh)" || true
+[[ -f "$_gtr_init" ]] || eval "$(git gtr init zsh 2>/dev/null)" || true
 source "$_gtr_init" 2>/dev/null || true; unset _gtr_init
 
 # Load env files and export variables

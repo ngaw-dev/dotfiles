@@ -29,7 +29,7 @@
   "buffer_line_height": {
     "custom": 2.200000047683716,
   },
-  "icon_theme": "Catppuccin Frappé",
+  "icon_theme": "Catppuccin Mocha",
   "base_keymap": "VSCode",
   "minimap": {
     "show": "never",

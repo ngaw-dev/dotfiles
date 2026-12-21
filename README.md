@@ -25,19 +25,26 @@ Before installing, ensure you have the following installed on your machine:
 
     ```bash
     brew install git zsh starship zoxide fzf stow fd bat eza ripgrep
-    brew install --cask warp
     brew install --cask brave-browser
-    brew install --cask 1password
-    brew install --cask arc
-    brew install php@8.3 composer caddy node@22 pnpm
-    brew install --cask orbstack
+    
+    brew install node@24 pnpm
     brew install --cask sequel-ace
-    brew install ddev/ddev/ddev
     brew install --cask font-caskaydia-cove-nerd-font
     brew install markdownlint-cli pv
-    curl -O "https://cdn.bigmodel.cn/install/claude_code_zai_env.sh" && bash ./claude_code_zai_env.sh
-    curl -fsSL https://opencode.ai/install | bash
+    
+    brew install --cask 1password
     brew install 1password-cli
+
+    brew install anomalyco/tap/opencode-v2
+    brew install --cask claude-code
+    curl -O "https://cdn.bigmodel.cn/install/claude_code_zai_env.sh" && bash ./claude_code_zai_env.sh
+
+    curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+    ```
+
+    ```bash
+    brew install --cask orbstack
+    brew install ddev/ddev/ddev
     ```
 
 3.  **Zinit**

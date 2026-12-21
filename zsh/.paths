@@ -33,7 +33,7 @@ path=(
   $HOME/.cargo/bin
   $HOME/.cargo/env
   $HOME/.bun
-  /usr/local/opt/node@22/bin
+  $HOME/.local/opt/node-v24/bin
   $PNPM_HOME
   $PNPM_HOME/bin
   /opt/homebrew/sbin
