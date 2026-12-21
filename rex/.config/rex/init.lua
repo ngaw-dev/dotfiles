@@ -80,6 +80,8 @@ rex.action{
   end,
 }
 
+rex.bind("cmd+`", "open_zed_here")
+
 rex.action{
   name  = "open_fork_here",
   title = "Open Fork for Current Folder",
@@ -90,3 +92,5 @@ rex.action{
     if not r.ok then error(r.stderr:match("^%s*(.-)%s*$"), 0) end
   end,
 }
+
+rex.bind("cmd+'", "open_fork_here")

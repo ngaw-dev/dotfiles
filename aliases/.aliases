@@ -9,7 +9,7 @@ alias px='pnpm'
 
 alias myip='echo "IPv4:" && curl -4 ifconfig.me && echo "" && echo "IPv6:" && curl -6 ifconfig.me && echo ""'
 
-# Silverstripe 
+# Silverstripe
 alias dbuild='ddev exec vendor/bin/sake dev/build flush=1'
 alias dprocess='ddev exec vendor/bin/sake dev/tasks/ProcessJobQueueTask'
 
@@ -30,6 +30,8 @@ alias dddb="ddev exec \"mysql -u root -p'root' -e 'DROP DATABASE db;' db\""
 
 alias dpu='ddev exec vendor/bin/phpunit'
 
+alias dimport='ddev import-db --file=database.sql.gz && ddev exec vendor/bin/sake db:build --flush && ddev launch'
+
 # SS Search
 alias dconfigure="ddev exec sake dev/tasks/SearchConfigure"
 alias dconfigure6="ddev exec sake tasks:SearchConfigure"
@@ -45,4 +47,4 @@ alias brave="open -a 'Brave Browser.app'"
 alias chrome="open -a /Applications/Google\ Chrome.app"
 
 # FZF commands
-alias fzfcode='fzf | xargs code'    
+alias zfzf='fzf | xargs zed'
