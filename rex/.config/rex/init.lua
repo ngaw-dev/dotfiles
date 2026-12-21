@@ -81,10 +81,11 @@ rex.bind("ctrl+space>d", "pane.split", { direction = "right" })
 rex.bind("ctrl+space>shift+d", "pane.split", { direction = "down" })
 rex.bind("ctrl+space>right", "pane.focus", { direction = "right" })
 rex.bind("ctrl+space>left", "pane.focus", { direction = "left" })
+rex.bind("ctrl+space>up", "client.tab.previous")
+rex.bind("ctrl+space>down", "client.tab.next")
 rex.bind("ctrl+space>shift+p", "pane.close")
 rex.bind("ctrl+space>t", "client.tab.new")
 rex.bind("ctrl+space>shift+t", "client.tab.close")
-rex.bind("ctrl+space>r", "client.tab.rename")
 rex.bind("ctrl+space>shift+.", "client.tab.next")
 rex.bind("ctrl+space>shift+,", "client.tab.previous")
 rex.bind("ctrl+space>w", "session.new")
@@ -178,8 +179,6 @@ rex.action{
   end,
 }
 
-rex.bind("ctrl+space>shift+r", "git_rename_branch")
-
 rex.action{
   name  = "open_zed_here",
   title = "Open Zed for Current Folder",
@@ -201,3 +200,41 @@ rex.action{
     if not r.ok then error(r.stderr:match("^%s*(.-)%s*$"), 0) end
   end,
 }
+
+-- Rename the current tab to its focused pane's folder.
+-- rex/tab-name.lua does the same continuously for every tab.
+rex.action{
+  name  = "auto_rename_tab",
+  title = "Auto Rename Tab",
+  run   = function(ctx, args)
+    -- The running process knows its folder even if the shell never reports it.
+    local p = rex.block.call(terminal, "process", {})
+    local dir = (p and p.foreground and p.foreground.cwd) or focused_dir()
+    local folder = dir:match("([^/]+)/*$")
+    if not folder then error("no folder name for " .. dir, 0) end
+
+    local view, err = rex.session.view{ session_id = ctx.session_id }
+    if not view then error(err, 0) end
+    for _, w in ipairs(view.windows or {}) do
+      for _, layer in ipairs(w.layers or {}) do
+        for _, b in ipairs(layer.blocks or {}) do
+          if b.block_id == ctx.block_id then
+            local ok, e = rex.session.set_window_label{
+              session_id = ctx.session_id, window_id = w.window_id, label = folder,
+            }
+            if not ok then error(e, 0) end
+            return
+          end
+        end
+      end
+    end
+    error("could not find the current tab", 0)
+  end,
+}
+
+-- Shortcuts for the actions above
+rex.bind("ctrl+space>r", "auto_rename_tab")
+rex.bind("ctrl+space>z", "open_zed_here")
+rex.bind("ctrl+space>f", "open_fork_here")
+rex.bind("ctrl+space>m", "git_rename_branch")
+rex.bind("ctrl+space>n", "git_new_branch")
