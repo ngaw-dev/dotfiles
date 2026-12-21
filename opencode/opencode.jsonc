@@ -1,0 +1,47 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "omniroute": {
+      "name": "OmniRoute",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:20128/v1",
+        "apiKey": "sk-sample-api-key"
+      },
+      "models": {
+        "Omniroute GLM 5.3": {
+          "name": "GLM 5.3 Flash — RR across GLM-Primary/Secondary",
+          "limit": { "context": 200000 }
+        },
+        "Omniroute GLM 5": {
+          "name": "GLM 5 — RR across GLM-Primary/Secondary",
+          "limit": { "context": 200000 }
+        },
+        "Omniroute Kiro": {
+          "name": "Kiro — Sonnet 4.5, Haiku 4.5, MiniMax, DeepSeek, GLM-5 (RR)",
+          "limit": { "context": 200000 }
+        },
+        "Omniroute Antigravity": {
+          "name": "Antigravity — Gemini 3.x flash family (RR)",
+          "limit": { "context": 1000000 }
+        },
+        "Omniroute Grok": {
+          "name": "Grok Build — Grok 4.7 (RR)",
+          "limit": { "context": 200000 }
+        },
+        "Omniroute Groq": {
+          "name": "Groq — GPT-OSS, Qwen 3.8, ALLAM (RR)",
+          "limit": { "context": 128000 }
+        },
+        "Omniroute NVIDIA": {
+          "name": "NVIDIA NIM — Nemotron 3, Kimi K3.1, Step-5 (RR)",
+          "limit": { "context": 200000 }
+        },
+        "Omniroute OpenRouter": {
+          "name": "OpenRouter free tier (RR)",
+          "limit": { "context": 128000 }
+        }
+      }
+    }
+  }
+}

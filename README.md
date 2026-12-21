@@ -70,7 +70,7 @@ Use GNU Stow to create symlinks for your configurations.
 
 ```bash
 # Install all dotfiles
-stow aliases bash fzf git herdr starship zsh bat pnpm opencode atuin
+stow aliases bash fzf git herdr starship zsh bat pnpm atuin
 ```
 
 **Note:** Stow will symlink files to your `$HOME` directory by default. If you have existing configuration files, you may need to back them up or delete them before running stow, or use the `--adopt` flag to overwrite them with your dotfiles versions (be careful, this modifies the source files in your repo).
@@ -131,4 +131,3 @@ The `.env` file is automatically sourced by `.zshrc` on shell startup.
   `herdr plugin install thanhdat77/herdr-navigator --ref v0.3.3 --yes`
   `herdr plugin action invoke herdr-navigator.open`
   `herdr plugin action invoke herdr-automatic-rename.reset`
-- `herdr integration install opencode`
